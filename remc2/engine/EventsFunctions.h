@@ -483,6 +483,7 @@ void JUMPOUT(int32_t cs, int a, int* adr);
 void sub_1F0C0(/*type_str_0x6E8E* a1,*/ type_entity_0x6E8E* a2);
 void sub_253B0(/*int result, */type_entity_0x6E8E* a2, unsigned __int8 a3, unsigned __int8 a4);
 int GetManaSphereColorIndexFromEntityId_369F0(int playerEntityIndex);
+int16_t RenderSpriteIndex(const type_entity_0x6E8E* entity); // the sprite to draw, see fixManaSphereColour
 //void qmemcpy(void* a, void* b, size_t c);
 void sub_2A340(/*int a1, type_str_0x6E8E* a2, type_str_0x6E8E* a3, int a4, *//*type_str_0x6E8E* a5, */type_entity_0x6E8E* a6);
 void sub_2AA90(/*type_str_0x6E8E* a1, */type_entity_0x6E8E* a2, type_entity_0x6E8E* a3);

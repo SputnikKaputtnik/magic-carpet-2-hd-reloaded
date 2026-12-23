@@ -26265,20 +26265,9 @@ void TransformArcherToMana_35940(type_entity_0x6E8E* a1x)//216940 //move mana sp
 				//a1x->axis_0x9A_154x.y = (250 * v27 - (__CFSHL__(250 * v27 >> 31, 8) + (250 * v27 >> 31 << 8))) >> 8;
 				a1x->axis_0x9A_154x.y = (((250 * (int16_t)a1x->axis_0x9A_154x.y - ((250 * (int16_t)a1x->axis_0x9A_154x.y >> 31) << 8)) - cftemp) >> 8);
 			}
-			if (!fixManaSphereColour)
-				if (!(a1x->struct_byte_0xc_12_15.byte[1] & 0x20) || v36)
-					SetManaSphereColorAndRot_36920(/*a1x,*/ a1x);
+			if (!(a1x->struct_byte_0xc_12_15.byte[1] & 0x20) || v36)
+				SetManaSphereColorAndRot_36920(/*a1x,*/ a1x);
 		}
-		// The sprite index is a cache of (owner colour, size).  The original
-		// refreshed it only inside the movement branch above, and only while
-		// bit 0x20 was clear - so a sphere resting on the ground kept its old
-		// colour after an owner change made elsewhere (possession, castle
-		// loss) while balloons of the real owner collected it.  Refresh once
-		// per tick for every sphere; it is a no-op when nothing changed.
-		// fixManaSphereColour = false keeps the original, e.g. for the
-		// regression tests, which compare against DOS recordings.
-		if (fixManaSphereColour)
-			SetManaSphereColorAndRot_36920(a1x);
 		if (a1x->struct_byte_0xc_12_15.byte[1] & 0x20)
 		{
 			v28 = a1x->life_0x8 - 1;
@@ -26782,6 +26771,30 @@ int GetManaSphereColorIndexFromEntityId_369F0(int playerEntityIndex)//2179f0
 	else
 		result = GetManaSphereIndexFromId_36A50(playerEntity->dword_0xA4_164x->playerColorIndex_0x38_56);
 	return result;
+}
+
+// The sprite of a mana sphere holds the colour of its owner and its size, but the
+// game renews it only while the sphere moves: a sphere resting out of the range of
+// the players keeps the colour of its previous owner (possession, lost castle, dead
+// wizard).  Only the drawn colour is corrected here; the entity - its sprite, size
+// and hit box - stays as it is, so the simulation is the one of the original.
+int16_t RenderSpriteIndex(const type_entity_0x6E8E* entity)
+{
+	const int16_t index = entity->word_0x5A_90;
+	if (!fixManaSphereColour || entity->class_0x3F_63 != 10 || entity->model_0x40_64 != 39)
+		return index;
+	int size;
+	if (index >= 52 && index < 60) // without an owner: 8 sizes
+		size = index - 52;
+	else if (index >= 105 && index < 169) // 8 players with 8 sizes each
+		size = (index - 105) % 8;
+	else
+		return index;
+	const type_entity_0x6E8E* owner = Entities_EA3E4[entity->playerEntityIndex_0x94_148];
+	if (owner > Entities_EA3E4[0] && owner->class_0x3F_63 == 3 && !owner->dword_0xA4_164x)
+		return index;
+	const int color = GetManaSphereColorIndexFromEntityId_369F0(entity->playerEntityIndex_0x94_148);
+	return color ? color + size : index;
 }
 
 //----- (00036A50) --------------------------------------------------------

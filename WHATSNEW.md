@@ -1,5 +1,17 @@
 # What's new
 
+## 0.9.2 (2026-12-23)
+
+* **The mana sphere colour fix no longer touches the simulation.** Up to 0.9.1
+  it refreshed the sphere's sprite in the game state every turn. That also
+  updated the size of its hit box, and in some recordings of the original a
+  different damage value followed from it - the 0.9.1 notes, which called the
+  sprite index the only difference, were wrong. The colour is now corrected
+  when the sphere is drawn, in all renderers; the entity stays as it is.
+  `game.fixManaSphereColour` (default `true`) works as before.
+  `regression-config.json` no longer needs to switch it off.
+  The same fix is offered to the base project as pull request 633.
+
 ## 0.9.1 (2026-09-28)
 
 * **Merged upstream `development` (c769164, 57 commits)** - decompilation

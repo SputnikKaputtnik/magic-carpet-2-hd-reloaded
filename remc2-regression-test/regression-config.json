@@ -40,8 +40,7 @@
 			"game": {
 				"loggingLevel": "Info",
 				"maxGameFps": 0,
-				"skipIntro": true,
-				"fixManaSphereColour": false
+				"skipIntro": true
 			},
 			"controls": {
 				"mouse": [
